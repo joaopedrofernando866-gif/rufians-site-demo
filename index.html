@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rufians | Óculos e estilo</title>
+<style>
+:root {
+  --gold: #D6AD32;
+  --black: #171717;
+  --white: #fff;
+  --cream: #F7F6F2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  color: var(--black);
+  background: var(--white);
+}
+header {
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 5;
+}
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+.logo span { color: var(--gold); }
+nav { display: flex; gap: 22px; }
+nav a {
+  color: var(--black);
+  text-decoration: none;
+  font-size: 14px;
+}
+.cart {
+  border: 0;
+  background: var(--gold);
+  padding: 11px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.hero {
+  min-height: 490px;
+  background: linear-gradient(90deg, #171717 0%, #333 55%, #777 100%);
+  color: white;
+  padding: 90px 8%;
+  display: flex;
+  align-items: center;
+}
+.hero-content { max-width: 540px; }
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.hero h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.05;
+  margin: 22px 0;
+}
+.hero p {
+  color: #ddd;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.gold-button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: var(--gold);
+  color: #171717;
+  text-decoration: none;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+section { padding: 65px 7%; }
+.section-heading { margin-bottom: 28px; }
+.section-heading small {
+  color: #a27c18;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+.section-heading h2 {
+  font-size: 32px;
+  margin-top: 9px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.category {
+  background: var(--cream);
+  padding: 35px 25px;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--black);
+  border-bottom: 3px solid var(--gold);
+}
+.category strong { font-size: 23px; }
+.category span { margin-top: 9px; color: #777; }
+.products {
+  background: var(--cream);
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+.filter {
+  padding: 10px 17px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.filter.active {
+  background: var(--black);
+  color: white;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.product {
+  background: white;
+  padding-bottom: 18px;
+}
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #eee;
+}
+.product-info { padding: 14px; }
+.product-info small { color: #888; }
+.product-info h3 { font-size: 16px; margin: 8px 0; }
+.price { font-weight: bold; font-size: 18px; }
+.add {
+  width: 100%;
+  margin-top: 13px;
+  padding: 12px;
+  background: var(--black);
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+.add:hover { background: #a27c18; }
+.about {
+  text-align: center;
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.8;
+}
+.about h2 { margin-bottom: 18px; font-size: 32px; }
+.about span { color: #a27c18; }
+footer {
+  background: var(--black);
+  color: white;
+  padding: 38px 7%;
+  text-align: center;
+  line-height: 2;
+}
+footer span { color: var(--gold); }
+#cart-message {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 30px;
+  display: none;
+  z-index: 10;
+}
+@media(max-width: 700px) {
+  header { padding: 15px 5%; }
+  nav { display: none; }
+  .hero { min-height: 420px; padding: 65px 7%; }
+  section { padding: 48px 5%; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .categories { gap: 12px; }
+  .category { padding: 22px 15px; }
+  .category strong { font-size: 18px; }
+  .section-heading h2 { font-size: 27px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">RUFI<span>ANS</span></div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+  <button class="cart" onclick="showCart()">Sacola (<span id="count">0</span>)</button>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">ESTILO • PERSONALIDADE • ATITUDE</div>
+    <h1>Seu estilo.<br>Seu olhar.</h1>
+    <p>Encontre óculos que combinam com você. Descubra uma nova forma de expressar sua personalidade.</p>
+    <a class="gold-button" href="#produtos">EXPLORAR COLEÇÃO</a>
+  </div>
+</section>
+
+<section id="categorias">
+  <div class="section-heading">
+    <small>ENCONTRE SEU ESTILO</small>
+    <h2>Nossas categorias</h2>
+  </div>
+  <div class="categories">
+    <a class="category" href="#produtos">
+      <strong>Óculos de sol</strong>
+      <span>Estilo para todos os momentos →</span>
+    </a>
+    <a class="category" href="#produtos">
+      <strong>Óculos de grau</strong>
+      <span>Conforto e personalidade →</span>
+    </a>
+  </div>
+</section>
+
+<section class="products" id="produtos">
+  <div class="section-heading">
+    <small>SELEÇÃO RUFIANS</small>
+    <h2>Produtos em destaque</h2>
+  </div>
+  <div class="filters">
+    <button class="filter active" onclick="filterProducts('todos',this)">Todos</button>
+    <button class="filter" onclick="filterProducts('sol',this)">Óculos de sol</button>
+    <button class="filter" onclick="filterProducts('grau',this)">Óculos de grau</button>
+  </div>
+
+  <div class="product-grid">
+    <article class="product" data-type="sol">
+      <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" alt="Óculos de sol ilustrativo">
+      <div class="product-info">
+        <small>ÓCULOS DE SOL</small>
+        <h3>Modelo Clássico</h3>
+        <div class="price">Consulte o preço</div>
+        <button class="add" onclick="addCart('Modelo Clássico')">Adicionar à sacola</button>
+      </div>
+    </article>
+    <article class="product" data-type="grau">
+      <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=600" alt="Óculos de grau ilustrativo">
+      <div class="product-info">
+        <small>ÓCULOS DE GRAU</small>
+        <h3>Modelo Essencial</h3>
+        <div class="price">Consulte o preço</div>
+        <button class="add" onclick="addCart('Modelo Essencial')">Adicionar à sacola</button>
+      </div>
+    </article>
+    <article class="product" data-type="sol">
+      <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=600" alt="Óculos de sol ilustrativo">
+      <div class="product-info">
+        <small>ÓCULOS DE SOL</small>
+        <h3>Modelo Urban</h3>
+        <div class="price">Consulte o preço</div>
+        <button class="add" onclick="addCart('Modelo Urban')">Adicionar à sacola</button>
+      </div>
+    </article>
+    <article class="product" data-type="grau">
+      <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?w=600" alt="Armação ilustrativa">
+      <div class="product-info">
+        <small>ÓCULOS DE GRAU</small>
+        <h3>Modelo Premium</h3>
+        <div class="price">Consulte o preço</div>
+        <button class="add" onclick="addCart('Modelo Premium')">Adicionar à sacola</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="about">
+    <h2>O seu olhar tem <span>identidade.</span></h2>
+    <p>A Rufians acredita que os detalhes fazem a diferença. Explore nossa seleção e encontre o modelo que traduz seu estilo.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">RUFI<span>ANS</span></div>
+  <p>Estilo que acompanha você.</p>
+  <p>Protótipo demonstrativo • <span>Rufians</span></p>
+</footer>
+
+<div id="cart-message"></div>
+
+<script>
+let cart = [];
+function addCart(product) {
+  cart.push(product);
+  document.getElementById('count').textContent = cart.length;
+  const msg = document.getElementById('cart-message');
+  msg.textContent = product + ' adicionado à sacola!';
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 2200);
+}
+function showCart() {
+  if (cart.length === 0) {
+    alert('Sua sacola está vazia.');
+  } else {
+    alert('Sua sacola:\n' + cart.join('\n') + '\n\nTotal de itens: ' + cart.length + '\n\nDemonstração: nenhuma compra real será realizada.');
+  }
+}
+function filterProducts(type, button) {
+  document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+  button.classList.add('active');
+  document.querySelectorAll('.product').forEach(product => {
+    product.style.display = type === 'todos' || product.dataset.type === type ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
